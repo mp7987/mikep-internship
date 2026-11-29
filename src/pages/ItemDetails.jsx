@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import EthImage from "../images/ethereum.svg";
 import WOW from "wowjs";
 import { Link, useParams } from "react-router-dom";
@@ -9,13 +9,13 @@ const ItemDetails = () => {
   const [nftItem, setNftItem] = useState("");
   const id = useParams().id;
 
-  const getNftItem = async () => {
+  const getNftItem = useCallback(async () => {
     const response = await axios.get(
       `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`
     );
 
     setNftItem(response.data);
-  };
+  }, [id]);
 
   useEffect(() => {
     new WOW.WOW({
@@ -24,7 +24,7 @@ const ItemDetails = () => {
 
     window.scrollTo(0, 0);
     getNftItem();
-  }, []);
+  }, [getNftItem]);
 
   return (
     <div id="wrapper">
