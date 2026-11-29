@@ -27,7 +27,7 @@ const TopSellers = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          <div className="col-md-12 wow fadeIn">
+          <div className="col-md-12 wow fadeIn" data-aos="fade-in" data-aos-delay="200">
             {topSellers.length ? (
               <ol className="author_list">
                 {topSellers.map((item, index) => (

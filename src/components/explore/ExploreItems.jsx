@@ -106,6 +106,7 @@ const ExploreItems = () => {
             to=""
             id="loadmore"
             className="btn-main lead"
+            data-aos="fadeInUp"
           >
             Load more
           </Link>
